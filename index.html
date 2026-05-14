@@ -1,16 +1,27 @@
 <!DOCTYPE html>
 <!--
-  ≈) a samy.pl / sa.my tribute, dressed up in Aqua.
-  No framework. No build step. Open index.html.
+  Kirkland H33 · iBook G4 · October 28, 2003
+  zuck@harvard
 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>samy kamkar ≈) home</title>
+<title>m.zuckerberg — Mac OS X</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<!-- ===== Login screen ===== -->
+<div id="login">
+  <div class="login-inner">
+    <div class="login-avatar"><span>MZ</span></div>
+    <div class="login-name">Mark Zuckerberg</div>
+    <input id="login-pw" type="password" placeholder="Password" autocomplete="off">
+    <div class="login-hint">hint: <code>thefacebook</code></div>
+  </div>
+  <div class="login-foot">Kirkland H33 · iBook G4 · 10.2.8</div>
+</div>
 
 <!-- ===== Menu Bar ===== -->
 <div id="menubar">
@@ -25,36 +36,40 @@
     <span class="mb-menu">Help</span>
   </div>
   <div class="mb-right">
-    <span class="mb-item">🔋 100%</span>
+    <span class="mb-item" title="Sup — wireless on">📶</span>
+    <span class="mb-item" title="Battery">🔋 87%</span>
     <span class="mb-item" id="clock"></span>
-    <span class="mb-item">samy</span>
+    <span class="mb-item">mzuckerb</span>
   </div>
 </div>
 
 <!-- ===== Desktop ===== -->
 <div id="desktop">
 
-  <!-- desktop icons -->
-  <div class="d-icon" style="top:20px;right:20px" data-app="harddrive">
+  <div class="d-icon" style="top:20px;right:20px" data-app="finder">
     <div class="d-img d-hd"></div>
     <div class="d-label">Macintosh HD</div>
   </div>
-  <div class="d-icon" style="top:130px;right:20px" data-app="projects">
-    <div class="d-img d-folder"></div>
-    <div class="d-label">Projects</div>
+  <div class="d-icon" style="top:130px;right:20px" data-app="facemash">
+    <div class="d-img">🥊</div>
+    <div class="d-label">facemash.html</div>
   </div>
-  <div class="d-icon" style="top:240px;right:20px" data-app="readme">
-    <div class="d-img d-doc"></div>
-    <div class="d-label">Read Me.txt</div>
+  <div class="d-icon" style="top:240px;right:20px" data-app="coursematch">
+    <div class="d-img">📚</div>
+    <div class="d-label">CourseMatch</div>
+  </div>
+  <div class="d-icon" style="top:350px;right:20px" data-app="kirkland">
+    <div class="d-img">📁</div>
+    <div class="d-label">kirkland/</div>
   </div>
   <div class="d-icon" style="bottom:120px;right:20px" data-app="trash">
-    <div class="d-img d-trash"></div>
+    <div class="d-img">🗑️</div>
     <div class="d-label">Trash</div>
   </div>
 
 </div>
 
-<!-- ===== Window Templates ===== -->
+<!-- ===== Window Template ===== -->
 <template id="tpl-window">
   <div class="window">
     <div class="titlebar">
@@ -73,19 +88,19 @@
 
 <!-- ===== Dock ===== -->
 <div id="dock">
-  <div class="dock-item" data-app="finder" title="Finder"><div class="di-icon di-finder"></div></div>
-  <div class="dock-item" data-app="about" title="About this Mac"><div class="di-icon di-apple"></div></div>
-  <div class="dock-item" data-app="projects" title="Projects"><div class="di-icon di-folder"></div></div>
-  <div class="dock-item" data-app="evercookie" title="Evercookie"><div class="di-icon di-cookie">🍪</div></div>
-  <div class="dock-item" data-app="webscan" title="Network Utility"><div class="di-icon di-net">📡</div></div>
-  <div class="dock-item" data-app="terminal" title="Terminal"><div class="di-icon di-term">▮</div></div>
-  <div class="dock-item" data-app="safari" title="Safari"><div class="di-icon di-safari">🧭</div></div>
-  <div class="dock-item" data-app="ichat" title="iChat"><div class="di-icon di-ichat">💬</div></div>
+  <div class="dock-item" data-app="finder" title="Finder"><div class="di-icon">🙂</div></div>
+  <div class="dock-item" data-app="about" title="About This Mac"><div class="di-icon">🍎</div></div>
+  <div class="dock-item" data-app="livejournal" title="LiveJournal"><div class="di-icon">📓</div></div>
+  <div class="dock-item" data-app="aim" title="AIM"><div class="di-icon">💬</div></div>
+  <div class="dock-item" data-app="safari" title="Safari"><div class="di-icon">🧭</div></div>
+  <div class="dock-item" data-app="mail" title="Mail"><div class="di-icon">📬</div></div>
+  <div class="dock-item" data-app="facemash" title="Facemash"><div class="di-icon">🥊</div></div>
+  <div class="dock-item" data-app="coursematch" title="CourseMatch"><div class="di-icon">📚</div></div>
+  <div class="dock-item" data-app="terminal" title="Terminal"><div class="di-icon">▮</div></div>
+  <div class="dock-item" data-app="itunes" title="iTunes"><div class="di-icon">🎵</div></div>
   <div class="dock-item dock-sep"></div>
-  <div class="dock-item" data-app="trash" title="Trash"><div class="di-icon di-trash"></div></div>
+  <div class="dock-item" data-app="trash" title="Trash"><div class="di-icon">🗑️</div></div>
 </div>
-
-<!-- audio sosumi-ish: skipped to keep zero external assets -->
 
 <script src="app.js"></script>
 </body>
