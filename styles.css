@@ -1,0 +1,244 @@
+/* ====== Aqua-flavored Mac OS X tribute ====== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: "Lucida Grande", "Lucida Sans Unicode", "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: #1a1a1a;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  /* Aqua-era default desktop: blue gradient w/ subtle pattern feel */
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.18), transparent 60%),
+    linear-gradient(180deg, #4f7dbe 0%, #2c5790 50%, #1a3a6e 100%);
+  background-attachment: fixed;
+}
+
+/* ===== Menu bar ===== */
+#menubar {
+  position: fixed; top: 0; left: 0; right: 0; height: 22px;
+  background: linear-gradient(180deg, #f6f6f6 0%, #d8d8d8 50%, #b9b9b9 50%, #cccccc 100%);
+  border-bottom: 1px solid #6f6f6f;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 8px; z-index: 9999;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset;
+}
+.mb-left, .mb-right { display: flex; gap: 12px; align-items: center; height: 100%; }
+.mb-apple {
+  width: 14px; height: 14px;
+  background: radial-gradient(circle at 30% 30%, #fff, #888 60%, #444);
+  -webkit-mask: radial-gradient(circle at 65% 35%, transparent 18%, #000 19%) ,
+                radial-gradient(ellipse at 50% 10%, #000 25%, transparent 26%);
+  /* simple apple-ish dot — keep zero-image */
+  border-radius: 50%;
+  filter: drop-shadow(0 0 0 #333);
+  position: relative;
+}
+.mb-apple::after {
+  content: ""; position: absolute; top: -3px; right: 2px;
+  width: 4px; height: 5px; background: #444; border-radius: 50%;
+  transform: rotate(-20deg);
+}
+.mb-app { font-weight: 700; }
+.mb-menu, .mb-item { padding: 2px 6px; border-radius: 3px; cursor: default; }
+.mb-menu:hover, .mb-item:hover { background: #2a6cd6; color: #fff; }
+
+/* ===== Desktop ===== */
+#desktop {
+  position: fixed; top: 22px; left: 0; right: 0; bottom: 70px;
+  overflow: hidden;
+}
+
+.d-icon {
+  position: absolute; width: 80px; text-align: center; cursor: default;
+  color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+  padding: 4px; border-radius: 6px;
+}
+.d-icon:hover { background: rgba(255,255,255,0.12); }
+.d-icon.selected { background: rgba(80,140,220,0.45); }
+.d-img {
+  width: 48px; height: 48px; margin: 0 auto 4px;
+  background-size: contain; background-repeat: no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px; line-height: 1;
+}
+.d-label { font-size: 11px; }
+
+/* pure-CSS icons */
+.d-hd::before { content: "💽"; }
+.d-folder::before { content: "📁"; }
+.d-doc::before { content: "📄"; }
+.d-trash::before { content: "🗑️"; }
+
+/* ===== Windows ===== */
+.window {
+  position: absolute;
+  min-width: 280px; min-height: 180px;
+  background: #ededed;
+  border: 1px solid #5c5c5c;
+  border-radius: 8px 8px 6px 6px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.3);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.window.inactive .titlebar {
+  background: linear-gradient(180deg, #e8e8e8 0%, #c8c8c8 50%, #bdbdbd 50%, #d0d0d0 100%);
+  color: #888;
+}
+.titlebar {
+  height: 22px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.04) 0 1px, transparent 1px 2px),
+    linear-gradient(180deg, #f0f0f0 0%, #cfcfcf 50%, #b8b8b8 50%, #d4d4d4 100%);
+  border-bottom: 1px solid #6e6e6e;
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 8px;
+  cursor: grab;
+  position: relative;
+}
+.titlebar:active { cursor: grabbing; }
+.title {
+  position: absolute; left: 0; right: 0; text-align: center;
+  font-size: 12px; font-weight: 700; color: #333;
+  pointer-events: none;
+}
+.traffic { display: flex; gap: 6px; z-index: 1; }
+.tl {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.4);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.7),
+    inset 0 -2px 2px rgba(0,0,0,0.15);
+  cursor: pointer;
+}
+.tl-close { background: radial-gradient(circle at 30% 30%, #ffb0a8, #e0463a 70%); }
+.tl-min   { background: radial-gradient(circle at 30% 30%, #ffe19a, #d39a16 70%); }
+.tl-zoom  { background: radial-gradient(circle at 30% 30%, #c1f0a0, #46a522 70%); }
+.window.inactive .tl { background: radial-gradient(circle at 30% 30%, #e5e5e5, #b5b5b5 70%); }
+
+.toolbar {
+  min-height: 0;
+  background: linear-gradient(180deg, #e6e6e6, #cfcfcf);
+  border-bottom: 1px solid #9b9b9b;
+}
+.toolbar:not(:empty) { padding: 6px 8px; min-height: 32px; }
+
+.content {
+  flex: 1; overflow: auto;
+  background: #fff;
+  padding: 12px 14px;
+  font-size: 12px; line-height: 1.5;
+  color: #222;
+  user-select: text;
+}
+.content h1, .content h2, .content h3 { font-weight: 700; margin: 6px 0 8px; }
+.content h1 { font-size: 16px; }
+.content h2 { font-size: 14px; }
+.content p { margin: 6px 0; }
+.content ul { margin: 6px 0 6px 18px; }
+.content a { color: #0653b6; }
+.content code, .content pre {
+  font-family: "Monaco", "Menlo", "Courier New", monospace;
+  font-size: 11px; background: #f3f3f3; padding: 1px 4px; border-radius: 3px;
+}
+.content pre { padding: 8px; overflow: auto; }
+
+.resize {
+  position: absolute; right: 0; bottom: 0;
+  width: 14px; height: 14px;
+  cursor: nwse-resize;
+  background:
+    linear-gradient(135deg, transparent 50%, #888 50%, #888 60%, transparent 60%, transparent 70%, #888 70%, #888 80%, transparent 80%);
+}
+
+/* ===== Terminal app special look ===== */
+.content.terminal {
+  background: #000;
+  color: #d2ffd2;
+  font-family: "Monaco", "Menlo", monospace;
+  font-size: 12px;
+  padding: 10px;
+  min-height: 280px;
+}
+.content.terminal .prompt { color: #6fff6f; }
+.content.terminal input {
+  background: transparent; border: none; outline: none;
+  color: #d2ffd2; font: inherit; width: 70%;
+}
+
+/* ===== Finder list rows ===== */
+.finder-row {
+  display: flex; gap: 8px; padding: 4px 6px;
+  border-bottom: 1px solid #ececec; cursor: default;
+}
+.finder-row:hover { background: #d4e3ff; }
+.finder-row .ico { width: 18px; text-align: center; }
+.finder-row .nm { flex: 1; }
+.finder-row .kind { color: #777; width: 110px; }
+
+/* ===== Dock ===== */
+#dock {
+  position: fixed; left: 50%; bottom: 8px;
+  transform: translateX(-50%);
+  display: flex; align-items: flex-end; gap: 6px;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(180,200,230,0.25));
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9000;
+}
+.dock-item {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; position: relative;
+  transition: transform 0.12s ease-out;
+  transform-origin: bottom center;
+}
+.dock-item:hover { transform: scale(1.35) translateY(-6px); }
+.dock-item:hover + .dock-item,
+.dock-item:has(+ .dock-item:hover) { transform: scale(1.15) translateY(-3px); }
+.di-icon {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; line-height: 1;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
+}
+.dock-sep { width: 1px; height: 36px; background: rgba(0,0,0,0.2); margin: 0 4px; pointer-events: none; }
+.di-finder::before { content: "🙂"; }
+.di-apple::before  { content: "🍎"; }
+.di-folder::before { content: "📁"; }
+.di-trash::before  { content: "🗑️"; }
+
+/* running dot */
+.dock-item.running::after {
+  content: ""; position: absolute; bottom: -4px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 4px #fff;
+}
+
+/* genie-out animation when opening */
+@keyframes genieOut {
+  from { transform: scale(0.4) translateY(120px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.window.opening { animation: genieOut 0.22s ease-out; }
+
+/* Selection box (drag-select on desktop) */
+#selbox {
+  position: absolute; border: 1px solid #6fa3ff;
+  background: rgba(120,170,240,0.2); pointer-events: none;
+}
+
+/* Easter-egg console banner area */
+.eegg { color: #888; font-size: 10px; margin-top: 12px; }
